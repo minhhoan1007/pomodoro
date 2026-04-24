@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Min-Max Plan — Pomodoro Timer</title>
+  <meta name="description" content="Min-Max Plan: A calm and aesthetic Pomodoro productivity timer to help you focus, rest, and achieve more with mindful work sessions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background blobs -->
+  <div class="ambient" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">🏆</span>
+      <span class="logo-text">Min-Max Plan</span>
+    </div>
+    <nav class="header-actions">
+      <button class="btn-icon" id="themeBtn" title="Toggle light/dark mode" aria-label="Toggle theme">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="icon-sun hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      <button class="btn-icon" id="settingsBtn" title="Settings" aria-label="Open settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main App -->
+  <main class="app-container">
+
+    <!-- Hero Image -->
+    <div class="hero-section" aria-hidden="true">
+      <div class="hero-image-wrap">
+        <img src="hero.jpg" alt="" class="hero-img" id="heroImg" />
+        <div class="hero-glow"></div>
+      </div>
+    </div>
+
+    <!-- Mode Selector -->
+    <div class="mode-selector" role="tablist" aria-label="Timer modes">
+      <button class="mode-btn active" id="modePomodoro" role="tab" aria-selected="true" data-mode="pomodoro">Focus</button>
+      <button class="mode-btn" id="modeShortBreak" role="tab" aria-selected="false" data-mode="shortBreak">Short Break</button>
+      <button class="mode-btn" id="modeLongBreak" role="tab" aria-selected="false" data-mode="longBreak">Long Break</button>
+    </div>
+
+    <!-- Timer Card -->
+    <div class="timer-card">
+
+      <!-- SVG ring progress -->
+      <div class="ring-container" aria-live="polite" aria-label="Timer display">
+        <svg class="ring-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--accent-start)" />
+              <stop offset="100%" stop-color="var(--accent-end)" />
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="110" cy="110" r="96" />
+          <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="96" />
+        </svg>
+        <div class="timer-center">
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-label" id="timerLabel">Focus Time</div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button class="btn-control btn-skip" id="skipBtn" title="Skip to next session" aria-label="Skip session">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>
+          </svg>
+        </button>
+        <button class="btn-control btn-start" id="startBtn" aria-label="Start timer">
+          <svg class="icon-play" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          <svg class="icon-pause hidden" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+          </svg>
+        </button>
+        <button class="btn-control btn-reset" id="resetBtn" title="Reset timer" aria-label="Reset timer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Session info -->
+      <div class="session-info">
+        <div class="session-dots" id="sessionDots" aria-label="Sessions completed today"></div>
+        <span class="session-count" id="sessionCount">Session 1 of 4</span>
+      </div>
+
+    </div>
+
+    <!-- Current Task -->
+    <div class="current-task-card" id="currentTaskCard">
+      <div class="current-task-label">Currently working on</div>
+      <div class="current-task-name" id="currentTaskName">
+        <span class="placeholder-text">Add a task below to get started</span>
+      </div>
+    </div>
+
+    <!-- Task List -->
+    <section class="tasks-section" aria-labelledby="tasksHeading">
+      <div class="tasks-header">
+        <h2 id="tasksHeading" class="tasks-title">Task List</h2>
+        <span class="tasks-remaining" id="tasksRemaining">0 tasks</span>
+      </div>
+
+      <div class="task-input-row">
+        <input
+          type="text"
+          class="task-input"
+          id="taskInput"
+          placeholder="What are you working on today?"
+          aria-label="New task name"
+          maxlength="100"
+        />
+        <button class="btn-add" id="addTaskBtn" aria-label="Add task">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+      </div>
+
+      <ul class="task-list" id="taskList" aria-label="Tasks"></ul>
+
+      <div class="tasks-empty" id="tasksEmpty" aria-hidden="false">
+        <span>🌿</span>
+        <p>No tasks yet. Stay intentional — add what matters.</p>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <div class="quote-card" id="quoteCard">
+      <p class="quote-text" id="quoteText"></p>
+      <span class="quote-author" id="quoteAuthor"></span>
+    </div>
+
+  </main>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="settingsTitle" class="modal-title">Settings</h2>
+        <button class="btn-icon modal-close" id="closeSettingsBtn" aria-label="Close settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <h3 class="settings-group-title">Timer Duration (minutes)</h3>
+        <div class="settings-row">
+          <label for="settingPomodoro">Focus</label>
+          <input type="number" id="settingPomodoro" class="settings-input" min="1" max="60" value="25" />
+        </div>
+        <div class="settings-row">
+          <label for="settingShortBreak">Short Break</label>
+          <input type="number" id="settingShortBreak" class="settings-input" min="1" max="30" value="5" />
+        </div>
+        <div class="settings-row">
+          <label for="settingLongBreak">Long Break</label>
+          <input type="number" id="settingLongBreak" class="settings-input" min="1" max="60" value="15" />
+        </div>
+        <div class="settings-row">
+          <label for="settingLongBreakInterval">Long break every</label>
+          <input type="number" id="settingLongBreakInterval" class="settings-input" min="2" max="10" value="4" />
+          <span class="settings-unit">sessions</span>
+        </div>
+
+        <h3 class="settings-group-title">Preferences</h3>
+        <div class="settings-row settings-toggle-row">
+          <label for="settingSound">Sound alerts</label>
+          <label class="toggle" aria-label="Toggle sound alerts">
+            <input type="checkbox" id="settingSound" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="settings-row settings-toggle-row">
+          <label for="settingAutoStart">Auto-start breaks</label>
+          <label class="toggle" aria-label="Toggle auto-start breaks">
+            <input type="checkbox" id="settingAutoStart" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="saveSettingsBtn">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
